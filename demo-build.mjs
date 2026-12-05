@@ -12,7 +12,7 @@ const notice = `<div role="note" style="position:fixed;z-index:2147483647;left:1
 const guard = `<script>
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('form input, form textarea, form select, form button').forEach(function (el) { el.disabled = true; });
-  if (location.pathname.endsWith('/signin.html')) {
+  if (/\\/signin(?:\\.html)?\\/?$/.test(location.pathname)) {
     const form = document.querySelector('.l-f-o__form');
     const email = document.querySelector('#login-email');
     const password = document.querySelector('#login-password');
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 document.addEventListener('submit', function (event) {
   event.preventDefault(); event.stopImmediatePropagation();
-  if (event.target.matches('.l-f-o__form') && location.pathname.endsWith('/signin.html')) {
+  if (event.target.matches('.l-f-o__form') && /\\/signin(?:\\.html)?\\/?$/.test(location.pathname)) {
     const email = document.querySelector('#login-email').value;
     const password = document.querySelector('#login-password').value;
     if (email === 'demo@admin.com' && password === 'Admin@1234') {
